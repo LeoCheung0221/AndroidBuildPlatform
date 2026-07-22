@@ -1,0 +1,50 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    "group:gradle"
+  ],
+  "gradle": {
+    "enabled": true
+  },
+  "packageRules": [
+    {
+      "description": "Platform catalog — single PR for libs.versions.toml",
+      "matchFileNames": ["gradle/libs.versions.toml"],
+      "groupName": "platform-catalog",
+      "schedule": ["before 6am on monday"]
+    },
+    {
+      "description": "Matrix + platformVersion pins",
+      "matchFileNames": [
+        "compatibility/**",
+        "gradle.properties",
+        "apps/**/gradle.properties"
+      ],
+      "groupName": "platform-matrix",
+      "enabled": false
+    },
+    {
+      "description": "After catalog bump, sync matrix toolchain",
+      "matchFileNames": ["gradle/libs.versions.toml"],
+      "postUpgradeTasks": ["bash scripts/sync-matrix-toolchain.sh"]
+    },
+    {
+      "description": "GitHub Actions",
+      "matchManagers": ["github-actions"],
+      "groupName": "github-actions"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/compatibility/matrix\\.toml/"],
+      "matchStrings": [
+        "agp = \"(?<currentValue>[^\"]+)\""
+      ],
+      "depNameTemplate": "com.android.tools.build:gradle",
+      "datasourceTemplate": "gradle-version"
+    }
+  ]
+}

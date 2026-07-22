@@ -1,0 +1,17 @@
+# Multi-app matrix registry — each consumer app pins platformVersion here
+# scripts/matrix-audit.sh fails if any app drifts from platform root
+
+[platform]
+canonical_version = "1.0.0-SNAPSHOT"
+
+[[apps]]
+id = "shopping"
+path = "apps/shopping"
+application_id = "com.leocheung.sample.shopping"
+owner = "platform-team"
+
+[[apps]]
+id = "social"
+path = "apps/social"
+application_id = "com.leocheung.sample.social"
+owner = "platform-team"

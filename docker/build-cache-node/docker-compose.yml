@@ -1,0 +1,20 @@
+# Self-hosted Gradle Build Cache Node (HTTP)
+# Docs: https://docs.gradle.org/current/userguide/build_cache.html#sec:build_cache_http
+#
+# Start: ./scripts/start-build-cache.sh
+# Enable in gradle.properties:
+#   platform.buildcache.enabled=true
+#   platform.buildcache.push=true   # CI only
+
+services:
+  build-cache-node:
+    image: gradle/build-cache-node:18.1
+    ports:
+      - "5071:5071"
+    environment:
+      - EXAMPLE_NODE=true
+    volumes:
+      - build-cache-data:/data
+
+volumes:
+  build-cache-data:

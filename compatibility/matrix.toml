@@ -1,0 +1,16 @@
+# Platform compatibility matrix — machine-readable for platformVersionAudit
+# See docs/RELEASE_PROCESS.md
+
+[platform]
+current_platform = "1.0.0-SNAPSHOT"
+minimum_platform = "1.0.0-SNAPSHOT"
+
+[toolchain]
+agp = "8.7.3"
+kotlin = "2.0.21"
+ksp = "2.0.21-1.0.28"
+compile_sdk = "35"
+min_sdk = "24"
+
+[notes]
+description = "Bump current_platform + platformVersion together via scripts/bump-platform-version.sh"
