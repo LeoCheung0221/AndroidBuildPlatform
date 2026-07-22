@@ -3,7 +3,7 @@
 
 [versions]
 platform = "1.0.0-SNAPSHOT"
-agp = "8.7.3"
+agp = "9.3.0"
 kotlin = "2.0.21"
 ksp = "2.0.21-1.0.28"
 compileSdk = "35"
