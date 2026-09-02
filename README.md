@@ -82,3 +82,7 @@ docs/                           # Naming + integration + release + extensions
 ## License
 
 Apache License 2.0 — see [LICENSE](LICENSE).
+
+## Ritmora monorepo
+
+在 APM 工作区中作为 **构建平台参考实现** 时，跨仓产品规划见 [../../docs/ritmora-build-infra-strategy.md](../../docs/ritmora-build-infra-strategy.md)（规划稿，暂不实施）。
